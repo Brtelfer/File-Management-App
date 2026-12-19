@@ -1,7 +1,7 @@
  
 ## #1: Project Overview  
 
-The purpose of this project is to help frequent consumers of media organize and disseminate content. I initially started this project becasue of an initial challenge I was having in my own life of study, work and leisure. I often found myself downloading PDFs, mp4s of instructional videos, and mp3 of audiobooks only for them to get lost on the swathe of my downloads. While using cloud storate services and organized folder structures helps, I found it subpar.  
+The purpose of this project is to help frequent consumers of media organize and disseminate content. I initially started this project becasue of a challenge I was having in my own life of study, work and leisure. I often found myself downloading PDFs, mp4s of instructional videos, and mp3 of audiobooks only for them to get lost on the swathe of my downloads. While using cloud storage services and organized folder structures helps, I found it subpar.  
   
 There is afterall, great variability with regards to how valuable something is as reference material, or how frequently you will share it. I wanted a quick way to access and delete downloaded materials while also keeping track of what is what with notes.  
   
@@ -33,10 +33,10 @@ Finally, the MySQL connector this app intends users to rely on is the `MySQLWork
 ## #3: Project Structure
 
 The most important folders for this app are as follows:
-1. `app`
-    a. `static`
-    b. `templates`
-  3. `database`
+    a. `app`
+    b. `static`
+    c. `templates`
+    d. `database`
 
 ### The most important files directly in app are `app.py`, `conversions.py`, `db_access.py`, `sql_queries.py`
 `app.py` houses the all of the Flask routes. These are in essence the frontend triggers that prompts:
