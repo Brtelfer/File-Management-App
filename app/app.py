@@ -1,90 +1,136 @@
 import os
 from datetime import datetime
-import mysql.connector
-import whisper
-import fitz
-import pypandoc
-from flask import Flask, render_template, request, redirect, url_for, session, jsonify
-from pydub import AudioSegment
-from pytubefix import YouTube
-from dotenv import load_dotenv
+from flask import Flask, render_template, request, redirect, url_for, session, jsonify, flash, g
 from werkzeug.utils import secure_filename
 
-load_dotenv()
+from app.db_access import (
+    UPLOAD_DIR,
+    OUTPUT_DIR,
+    get_db,
+    Row_Extraction_and_Update,
+    Store_Submit_Data,
+    remove_local_file,
+)
+from app.conversions import (
+    mp3_to_txt,
+    mp4_to_mp3,
+    pdf_to_epub,
+    youtube_to_mp3,
+    media_to_mp4,
+)
+import app.sql_queries as Q
 
 app = Flask(__name__)
 
-# ---- Directories ----
-UPLOAD_DIR = os.path.join(os.path.dirname(__file__), "uploads")
-OUTPUT_DIR = os.path.join(os.path.dirname(__file__), "outputs")
-os.makedirs(UPLOAD_DIR, exist_ok=True)
-os.makedirs(OUTPUT_DIR, exist_ok=True)
+@app.route("/delete/<int:media_id>", methods=["DELETE"])
+def delete_row(media_id):
+    db = get_db()
+    cursor = db.cursor()
 
-# ---- Database ----
-def get_db():
-    return mysql.connector.connect(
-        host=os.getenv("DB_HOST", "localhost"),
-        user=os.getenv("DB_USER", "root"),
-        password=os.getenv("DB_PASSWORD", "test1234"),
-        database=os.getenv("DB_NAME", "BTDB"),
-        multi=True
-    )
+    cursor.execute(Q.SELECT_FILE_NAME_BY_MEDIA_ID, (media_id,))
+    file_name = cursor.fetchone()[0]
 
-def init_db():
-    with open("schema.sql", 'r') as file:
-        schema_sql_code = file.read()
+    remove_local_file(file_name)
 
-    cur = get_db().cursor()
-    cur.execute(schema_sql_code)
+    cursor.execute(Q.DELETE_CONVERSION_BY_TYPE_ID, (media_id,))
+    cursor.execute(Q.DELETE_MEDIA_BY_TYPE_ID,      (media_id,))
+    cursor.execute(Q.DELETE_MEDIA_TYPE_BY_TYPE_ID, (media_id,))
     
-    get_db().commit()
-    cur.close()
-    get_db().close()
+    db.commit()
+    cursor.close()
+    db.close()
+    return jsonify(message="Row deleted successfully")
 
-# ---- Conversions ----
-def mp3_to_txt(mp3_file_path: str) -> str:
-    model = whisper.load_model("base") 
-    output = model.transcribe(
-        mp3_file_path, fp16=False, language="en",
-        condition_on_previous_text=False, beam_size=5,
-        temperature=0.0, no_speech_threshold=0.7,
-    )
-    return output["text"]
+# ---- Updating media notes ----
+@app.route("/update_notes/<int:media_id>", methods=["PUT"])
+def update_notes(media_id):
+    data = request.get_json()
+    notes = data.get("notes")
 
-def mp4_to_mp3(mp4_file_path: str, mp3_file_path: str) -> str:
-    AudioSegment.from_file(mp4_file_path, format="mp4").export(mp3_file_path, format="mp3")
-    return mp3_file_path
+    db = get_db()
+    cursor = db.cursor()
 
-def pdf_to_epub(pdf_file_path: str, epub_file_path: str) -> str:
-    doc = fitz.open(pdf_file_path)
-    html_content = "".join(page.get_text("xhtml") for page in doc)
-    doc.close()
-    pypandoc.convert_text(
-        html_content, "epub", format="html", outputfile=epub_file_path,
-        extra_args=["--metadata", "title=Converted Document"],
-    )
-    return epub_file_path
+    cursor.execute(Q.UPDATE_MEDIA_NOTES, (notes, media_id))
 
-def youtube_to_mp3(youtube_url: str, output_dir: str) -> str:
-    yt = YouTube(youtube_url)
-    stream = yt.streams.get_audio_only()
-    return stream.download(output_path=output_dir)
+    db.commit()
+    cursor.close()
+    db.close()
+    return jsonify(message="Notes updated successfully", notes=notes, media_id=media_id)
+
+# ---- Updating media link ----
+@app.route("/update_link/<int:media_id>", methods=["PUT"])
+def update_link(media_id):
+    data = request.get_json()
+    link = data.get("link")
+
+    db = get_db()
+    cursor = db.cursor()
+
+    cursor.execute(Q.UPDATE_MEDIA_LINK, (link, media_id))
+
+    db.commit()
+    cursor.close()
+    db.close()
+    return jsonify(message="Link updated successfully", link=link, media_id=media_id)
+
 
 # ---- Routes ----
 @app.route("/")
 def index():
-    return render_template("index.html", toggle_on=session.get("toggle", False))
+    rows = Row_Extraction_and_Update()
+    return render_template(
+        "index.html",
+        rows=rows,
+        toggle_on=session.get("toggle", False),
+    )
 
 @app.route("/toggle", methods=["POST"])
 def toggle():
     session["toggle"] = not session.get("toggle", False)
     return jsonify(state=session["toggle"])
 
+
 @app.route("/convert", methods=["POST"])
 def convert():
     conv_type = request.form.get("conversion_type")
+    media_url = request.form.get("media_url")
+    notes = request.form.get('notes', request.form.get('media_notes'))
+
     file = request.files.get("file")
-    
+
+# ---------- URL branch: YouTube / Twitter / Instagram / TikTok / Facebook / *Including Reddit soon* ----------
+    media_range = ["reddit_to_mp4", "youtube_to_mp4", "twitter_to_mp4", "instagram_to_mp4", "tiktok_to_mp4", "facebook_to_mp4"]
+
+    if conv_type in media_range:
+        
+        if not media_url:
+            return jsonify(error="No URL provided"), 400
+        try:
+            if conv_type in media_range:
+                output_path = media_to_mp4(media_url, OUTPUT_DIR)
+            filename = os.path.basename(output_path)
+
+        except Exception as e:
+            print(f"URL Download Error: {e}")
+            return jsonify(error=str(e)), 500
+
+        db_collector = {
+            "file_name":      filename,
+            "media_link":     media_url,
+            "date_of_creation": datetime.now(),
+            "notes":          notes,
+            "stored_at":      output_path,
+            "converted_at":   datetime.now(),
+            "file_size_mb":   os.path.getsize(output_path) / (1024 * 1024),
+            "output_path":    OUTPUT_DIR,
+            "media_type":     "mp4",
+            "media_name":     conv_type.split("_")[0] if conv_type in media_range else None,
+        }
+
+        Store_Submit_Data(db_collector)
+        return jsonify(ok=True, output=filename)
+
+# ---------- File-upload branch ----------
     if not file or file.filename == '':
         return jsonify(error="No file uploaded"), 400
 
@@ -99,31 +145,35 @@ def convert():
             text = mp3_to_txt(input_path)
             with open(output_path, "w", encoding="utf-8") as f:
                 f.write(text)
-                
+
         elif conv_type == "mp4_mp3":
             output_filename = filename.rsplit('.', 1)[0] + ".mp3"
             output_path = os.path.join(OUTPUT_DIR, output_filename)
             mp4_to_mp3(input_path, output_path)
-            
+
         elif conv_type == "pdf_epub":
             output_filename = filename.rsplit('.', 1)[0] + ".epub"
             output_path = os.path.join(OUTPUT_DIR, output_filename)
             pdf_to_epub(input_path, output_path)
-            
+
         else:
             return jsonify(error="Invalid conversion type"), 400
 
+        db_collector = {
+            "file_name":        output_filename,
+            "media_link":       None,
+            "date_of_creation": datetime.now(),
+            "notes":            notes,
+            "stored_at":        output_path,
+            "converted_at":     datetime.now(),
+            "file_size_mb":     os.path.getsize(output_path) / (1024 * 1024),
+            "output_path":      OUTPUT_DIR,
+            "media_type":       {"mp3_txt": "txt", "mp4_mp3": "mp3", "pdf_epub": "epub"}[conv_type],
+        }
+
+        Store_Submit_Data(db_collector)
         return jsonify(ok=True, output=output_filename)
 
     except Exception as e:
         print(f"Conversion Error: {e}")
         return jsonify(error=str(e)), 500
-
-if __name__ == "__main__":
-    try:
-        init_db()
-        print("Database initialized successfully.")
-    except Exception as e:
-        print(f"Database connection failed: {e}")
-        
-    app.run(debug=True)

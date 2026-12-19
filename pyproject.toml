@@ -1,10 +1,11 @@
 [project]
-name = "fl1"
+name = "FP"
 version = "0.1.0"
-description = "Python Postgres Demo"
+description = "Final Project"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
+    "audioop-lts>=0.2.2",
     "dotenvy>=0.2.0",
     "flask>=3.1.2",
     "mysql-connector-python>=26.7.0",
@@ -15,4 +16,5 @@ dependencies = [
     "pypandoc>=1.17",
     "python-dotenv>=1.2.4",
     "pytubefix>=11.2.1",
+    "yt-dlp>=2025.1.1"
 ]

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Management Tool</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+  <script defer src="{{ url_for('static', filename='cursor.js') }}"></script>
+
+</head>
+
+<body id="page">
+<div class="c-cursor">
+    <div class="c-cursor__pointer"></div>
+</div>
+  <div class="app-container">
+    
+<!-- ================= CONVERSION TYPE ================= -->
+        <div class="interface-selector">
+          
+          <header class="app-header">
+            <h1 style="margin-top:10px;">File Management Tool</h1>
+          </header>
+
+          <h3><i class="fas fa-arrows-rotate"></i> Conversion Type</h3>
+          <div class="conversion-grid" id="conversionGrid">
+
+            <button type="button" class="toggle-btn" data-type="mp3_txt">
+              <i class="fas fa-file-audio"></i> MP3 → TXT
+            </button>
+
+            <button type="button" class="toggle-btn" data-type="mp4_mp3">
+              <i class="fas fa-file-video"></i> MP4 → MP3
+            </button>
+
+            <button type="button" class="toggle-btn" data-type="pdf_epub">
+              <i class="fas fa-file-pdf"></i> PDF → ePub
+            </button>
+            
+            <button type="button" class="toggle-btn" data-type="heic_to_jpg_png">
+              <i class="fas fa-file-image"></i> HEIC → JPG / PNG
+            </button>
+
+            <button type="button" class="toggle-btn" data-type="webp_to_jpg_png">
+              <i class="fas fa-file-image"></i> WebP → JPG / PNG
+            </button>
+
+            <button type="button" class="toggle-btn" data-type="avif_to_jpg_png">
+              <i class="fas fa-file-image"></i> AVIF → JPG / PNG
+            </button>
+
+            <button type="button" class="toggle-btn" data-type="m4a_to_mp3">
+              <i class="fas fa-file-audio"></i> M4A → MP3
+            </button>
+
+            <button type="button" class="toggle-btn" data-type="flac_to_mp3">
+              <i class="fas fa-file-audio"></i> FLAC → MP3
+            </button>
+
+            <button type="button" class="toggle-btn" data-type="mov_to_mp4">
+              <i class="fas fa-file-video"></i> MOV → MP4
+            </button>
+
+            <button type="button" class="toggle-btn" data-type="mkv_to_mp4">
+              <i class="fas fa-file-video"></i> MKV → MP4
+            </button>
+
+            <button type="button" class="toggle-btn" data-type="webm_to_mp4">
+              <i class="fas fa-file-video"></i> WebM → MP4
+            </button>
+
+          </div>
+        </div>
+
+        <!-- File input -->
+        <div class="input-area">
+          <h3><i class="fas fa-upload"></i> Input File</h3>
+          
+          <label for="fileInput" class="choose-file">Choose a file</label>
+          <input type="file" name="fileInput" id="fileInput" accept=".mp3,.mp4,.pdf" class="file-input"/>
+
+          <div class="file-controls" style="margin-top:20px;">
+            <input type="text" id="notes" placeholder="Write any Notes Here" autocomplete="off"/>
+            <button type="button" id="resetBtn" class="browse-btn">
+              <i class="fas fa-rotate"></i> Reset
+            </button>
+          </div>
+
+          <div class="action-buttons">
+            <button type="button" class="btn btn-primary" style="margin-top:10px;" id="convertBtn">
+              <i class="fas fa-play"></i> Convert
+            </button>
+          </div>
+        </div>
+
+<!-- ================= Media Upload ================= -->
+        <div class="interface-selector">
+          <h3><i class="fas fa-cloud-arrow-down"></i> Media Upload</h3>
+          <div class="conversion-grid" id="mediaGrid">
+            
+            <button type="button" class="toggle-btn" data-type="youtube_to_mp4">
+              <i class="fas fa-file-video"></i> YouTube → Mp4
+            </button>
+            
+            <button type="button" class="toggle-btn" data-type="twitter_to_mp4">
+              <i class="fas fa-file-video"></i> Twitter → Mp4
+            </button>
+            
+            <button type="button" class="toggle-btn" data-type="instagram_to_mp4">
+              <i class="fas fa-file-video"></i> Instagram → Mp4
+            </button>
+
+            <button type="button" class="toggle-btn" data-type="tiktok_to_mp4">
+              <i class="fas fa-file-video"></i> Tiktok → Mp4
+            </button>
+
+            <button type="button" class="toggle-btn" data-type="facebook_to_mp4">
+              <i class="fas fa-file-video"></i> Facebook → Mp4
+            </button>
+
+            <button type="button" class="toggle-btn" data-type="reddit_to_mp4">
+              <i class="fas fa-file-video"></i> Reddit → Mp4
+            </button>
+
+            <button type="button" class="toggle-btn" data-type="linkedin_to_mp4">
+              <i class="fas fa-file-video"></i> Linkedin → Mp4
+            </button>
+
+          </div>
+        </div>
+
+        <!-- Media URL input -->
+        <div class="input-area">
+          <div class="file-input-wrapper" style="padding-top:20px;">
+            <label for="mediaUrl">Media URL</label>
+            <input type="text" id="mediaUrl" name="mediaUrl" placeholder="Paste a URL" autocomplete="off" />
+          </div>
+          <label for="notes_media">Notes</label>
+          <input type="text" id="notes_media" placeholder="Write any Notes Here" autocomplete="off" style="margin-top: 10px;"/>
+
+            <div class="action-buttons">
+            <button type="button" class="btn btn-primary" style="margin-top:10px;" id="convertMediaBtn">
+              <i class="fa-solid fa-file-arrow-down"></i> Download
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+<!-- ================= Media Table ================= -->
+ <!--search source https://www.w3schools.com/howto/howto_js_filter_table.asp -->
+
+<br>
+<label for="searchInput" class="fa fa-search"></label>
+<input type="text" id="searchInput" onkeyup="myFunction()" placeholder="Search by media name" title="Type in a name" style="margin-bottom: 10px;">
+<table id="mediaTable">
+    <tr>
+      <th>Media Name</th>
+      <th>Media Link</th>
+      <th>File Size</th>
+      <th>Output Path</th>
+      <th>Date of Creation</th>
+      <th>Notes</th>
+      <th>Actions</th>
+    </tr>
+
+    {% for row in rows %}
+    <tr id="row-{{ row[0] }}">
+        <td>{{ row[1] }}</td>
+        <td id="link_row-{{ row[0] }}"><a href="{{ row[2] }}" target="_blank">{{ row[2] }}</a></td>
+        <td>{{ row[3] }} MB</td>
+        <td> <a href="{{ url_for('static', filename=row[4].split('static/')[-1] ~ '/' ~ row[1]) }}">{{ row[4] }}</a></td>
+        <td>{{ row[5] }}</td>
+        <td id="notes_row-{{ row[0] }}">{{ row[6] }}</td>
+        <td>
+          <button type="button" class="CRUD_BTN" id="deleteBtn" style="margin-top:10px;"
+                  data-id="{{ row[0] }}" data-name="{{ row[1] }}">
+            <i class="fas fa-trash"></i> Delete
+          </button>
+          <button type="button" class="CRUD_BTN" id="editNotesBtn" style="margin-top:10px;"
+                  data-id="{{ row[0] }}" data-name="{{ row[1] }}">
+            <i class="fas fa-edit"></i> Notes
+          </button>
+          <button type="button" class="CRUD_BTN" id="editLinkBtn" style="margin-top:10px;"
+                  data-id="{{ row[0] }}" data-name="{{ row[1] }}">
+            <i class="fas fa-link"></i> Link
+          </button>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<!-- flash message log-->
+  <script defer src="{{ url_for('static', filename='toggle.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='convert.js') }}"></script>
+
+</body>
+</html>
+
