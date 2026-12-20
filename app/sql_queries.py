@@ -22,7 +22,9 @@ INSERT_CONVERSION = """
         VALUES (%s, %s, %s, %s)
         """
 
-SELECT_FILE_NAME_BY_MEDIA_ID = "SELECT file_name FROM media WHERE media_id = %s"
+SELECT_FILE_NAME_BY_MEDIA_ID = """
+        SELECT file_name FROM media WHERE media_id = %s
+        """
 
 DELETE_CONVERSION_BY_TYPE_ID = (
     "DELETE FROM conversion  WHERE media_id IN "
