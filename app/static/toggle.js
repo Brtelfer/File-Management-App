@@ -28,6 +28,14 @@ document.addEventListener('DOMContentLoaded', () => {
         mp3_txt:  '.mp3,audio/mpeg',
         mp4_mp3:  '.mp4,video/mp4',
         pdf_epub: '.pdf,application/pdf',
+        heic_png:  '.heic,image/heic',
+        webp_png:  '.webp,image/webp',
+        avif_png:  '.avif,image/avif',
+        m4a_mp3:  '.m4a,audio/m4a',
+        flac_mp3:  '.flac,audio/flac',
+        mov_mp4: '.mov,video/quicktime',
+        mkv_mp4: '.mkv,video/x-matroska',
+        webm_mp4: '.webm,video/webm',
       };
       fileInput.setAttribute('accept', accepts[type] || '');
     }

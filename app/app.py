@@ -15,8 +15,16 @@ from app.conversions import (
     mp3_to_txt,
     mp4_to_mp3,
     pdf_to_epub,
-    youtube_to_mp3,
+    # youtube_to_mp3,
     media_to_mp4,
+    convert_mov_to_mp4,
+    mkv_to_mp4,
+    webm_to_mp4,
+    heic_to_png,
+    webp_to_png,
+    avif_to_png,
+    m4a_to_mp3,
+    flac_to_mp3
 )
 import app.sql_queries as Q
 
@@ -89,7 +97,6 @@ def toggle():
     session["toggle"] = not session.get("toggle", False)
     return jsonify(state=session["toggle"])
 
-
 @app.route("/convert", methods=["POST"])
 def convert():
     conv_type = request.form.get("conversion_type")
@@ -98,8 +105,8 @@ def convert():
 
     file = request.files.get("file")
 
-# ---------- URL branch: YouTube / Twitter / Instagram / TikTok / Facebook / *Including Reddit soon* ----------
-    media_range = ["reddit_to_mp4", "youtube_to_mp4", "twitter_to_mp4", "instagram_to_mp4", "tiktok_to_mp4", "facebook_to_mp4"]
+# ---------- URL branch: YouTube / Twitter / Instagram / TikTok / Facebook / *Including Reddit soon XD* ----------
+    media_range = ["reddit_to_mp4", "youtube_to_mp4", "twitter_to_mp4", "instagram_to_mp4", "tiktok_to_mp4", "facebook_to_mp4", "linkedin_to_mp4"]
 
     if conv_type in media_range:
         
@@ -156,6 +163,46 @@ def convert():
             output_path = os.path.join(OUTPUT_DIR, output_filename)
             pdf_to_epub(input_path, output_path)
 
+        elif conv_type == "heic_png":
+            output_filename = filename.rsplit('.', 1)[0] + ".png"
+            output_path = os.path.join(OUTPUT_DIR, output_filename)
+            heic_to_png(input_path, output_path)
+        
+        elif conv_type == "webp_png":
+            output_filename = filename.rsplit('.', 1)[0] + ".png"
+            output_path = os.path.join(OUTPUT_DIR, output_filename)
+            webp_to_png(input_path, output_path)
+        
+        elif conv_type == "avif_png":
+            output_filename = filename.rsplit('.', 1)[0] + ".png"
+            output_path = os.path.join(OUTPUT_DIR, output_filename)
+            avif_to_png(input_path, output_path)
+        
+        elif conv_type == "m4a_mp3":
+            output_filename = filename.rsplit('.', 1)[0] + ".mp3"
+            output_path = os.path.join(OUTPUT_DIR, output_filename)
+            m4a_to_mp3(input_path, output_path)
+        
+        elif conv_type == "flac_mp3":
+            output_filename = filename.rsplit('.', 1)[0] + ".mp3"
+            output_path = os.path.join(OUTPUT_DIR, output_filename)
+            flac_to_mp3(input_path, output_path)
+
+        elif conv_type == "mov_mp4":
+            output_filename = filename.rsplit('.', 1)[0] + ".mp4"
+            output_path = os.path.join(OUTPUT_DIR, output_filename)
+            convert_mov_to_mp4(input_path, output_path)
+
+        elif conv_type == "mkv_mp4":
+            output_filename = filename.rsplit('.', 1)[0] + ".mp4"
+            output_path = os.path.join(OUTPUT_DIR, output_filename)
+            mkv_to_mp4(input_path, output_path)
+            
+        elif conv_type == "webm_mp4":
+            output_filename = filename.rsplit('.', 1)[0] + ".mp4"
+            output_path = os.path.join(OUTPUT_DIR, output_filename)
+            webm_to_mp4(input_path, output_path)
+
         else:
             return jsonify(error="Invalid conversion type"), 400
 
@@ -168,7 +215,7 @@ def convert():
             "converted_at":     datetime.now(),
             "file_size_mb":     os.path.getsize(output_path) / (1024 * 1024),
             "output_path":      OUTPUT_DIR,
-            "media_type":       {"mp3_txt": "txt", "mp4_mp3": "mp3", "pdf_epub": "epub"}[conv_type],
+            "media_type":       {"mp3_txt": "txt", "mp4_mp3": "mp3", "pdf_epub": "epub", "heic_png": "png", "webp_png": "png", "avif_png": "png", "m4a_mp3": "mp3", "flac_mp3": "mp3", "mov_mp4": "mp4", "mkv_mp4": "mp4", "webm_mp4": "mp4"}[conv_type],
         }
 
         Store_Submit_Data(db_collector)

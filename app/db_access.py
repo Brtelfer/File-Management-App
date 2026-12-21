@@ -131,7 +131,7 @@ def Store_Submit_Data(db_collector):
 
 # Removing local files
 def remove_local_file(file_name: str):
-    file_path = f"app/outputs/{file_name}"
+    file_path = f"app/static/outputs/{file_name}"
     if os.path.exists(file_path):
         os.remove(file_path)
         return True

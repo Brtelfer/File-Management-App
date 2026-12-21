@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS `conversion` (
     `media_id` int NOT NULL,
     `output_path` varchar(500) NOT NULL,
     `converted_at` datetime NOT NULL,
-    `file_size_mb` decimal(10,2) NOT NULL,
+    `file_size_mb` decimal(10,3) NOT NULL,
     FOREIGN KEY (`media_id`) REFERENCES `media`(`media_id`)
 );
 
