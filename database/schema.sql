@@ -3,8 +3,7 @@ USE conversion_app;
 
 CREATE TABLE IF NOT EXISTS `media_type` (
     `type_id` int AUTO_INCREMENT PRIMARY KEY,
-    `type_name` varchar(50) NOT NULL,
-    `media_name` varchar(25) NULL
+    `type_name` varchar(50) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS `media` (

@@ -26,15 +26,24 @@ SELECT_FILE_NAME_BY_MEDIA_ID = """
         SELECT file_name FROM media WHERE media_id = %s
         """
 
-DELETE_CONVERSION_BY_TYPE_ID = (
-    "DELETE FROM conversion  WHERE media_id IN "
-    "(SELECT media_id FROM media WHERE type_id = %s)"
-)
+DELETE_CONVERSION_BY_TYPE_ID = """
+        DELETE FROM conversion  WHERE media_id IN 
+        (SELECT media_id FROM media WHERE type_id = %s)
+        """
 
-DELETE_MEDIA_BY_TYPE_ID      = "DELETE FROM media      WHERE type_id = %s"
+DELETE_MEDIA_BY_TYPE_ID = """
+        DELETE FROM media 
+        WHERE type_id = %s
+        """
 
-DELETE_MEDIA_TYPE_BY_TYPE_ID = "DELETE FROM media_type WHERE type_id = %s"
+DELETE_MEDIA_TYPE_BY_TYPE_ID = """
+        DELETE FROM media_type WHERE type_id = %s
+        """
 
-UPDATE_MEDIA_NOTES = "UPDATE media SET notes = %s WHERE media_id = %s"
+UPDATE_MEDIA_NOTES = """
+        UPDATE media SET notes = %s WHERE media_id = %s
+        """
 
-UPDATE_MEDIA_LINK = "UPDATE media SET media_link = %s WHERE media_id = %s"
+UPDATE_MEDIA_LINK = """
+        UPDATE media SET media_link = %s WHERE media_id = %s
+        """

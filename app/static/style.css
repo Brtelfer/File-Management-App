@@ -1,5 +1,59 @@
+/* Header Editing */
+/* Source https://codepen.io/fkeiler/pen/WNqdVOR */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+header {
+  width: 100vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background:linear-gradient(260deg,#82c1f4,#2880d0), radial-gradient(farthest-corner at bottom center, #fffb, transparent);
+  background-size: 100vw 100vh;
+  height: 70px;
+  font-size: 15px;
+  font-family: MS Gothic, Tahoma, 'Trebuchet MS', Arial, sans-serif;
+  border-width: 0px 0 1px 0;
+  color: #ffffff;
+  box-shadow: 0 0 2px black;
+  margin-top: -60px;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  z-index: 1000;
+}
+header > h1 {
+  margin: 0.5rem 1ch;
+}
+header > nav {
+  align-self: stretch;
+}
+header > nav > ul {
+  display: flex;
+  list-style: none;
+  margin: 0 1rem;
+  padding: 0;
+  height: 100%;
+}
+header > nav > ul > li {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 1em;
+  font-weight: 600;
+  transition: background 200ms;
+}
+header > nav > ul > li:hover {
+  background: #fff5;
+}
+header a {
+  color: black;
+  text-decoration: none;
+}
+
 /* ===== Base ===== */
 /* Source: https://github.com/GVPV12/aqua-frutiger-aero-blog/blob/main/frutiger-blog-style.css */
+
 body {
     font-family: MS Gothic, Tahoma, 'Trebuchet MS', Arial, sans-serif;
     background: linear-gradient(140deg, #cceeff 0%, #66d4f9 25%, #80c1f2 55%, #b8d8ff 100%);
@@ -10,7 +64,9 @@ body {
     transition: background 0.3s, color 0.3s;
     display:block;
     height: 100%;
-    overflow:scroll;
+    margin-top: -150px;
+    overflow-y: scroll;
+    overflow-x: hidden;
     background-attachment: fixed;
     background-size: cover;
 }
@@ -37,12 +93,11 @@ h1, h2 { text-align: center; font-weight: 600;}
 .status     { margin-top: 14px; min-height: 1.2em; font-size: 14px; font-weight: bold; }
 
 .btn {
-    padding: 8px 20px;
+    padding: 6px 15px;
     border: none;
     border-radius: 10px;
     font-weight: 600;
     font-size: 13px;
-    cursor: pointer;
     transition: all 0.2s ease;
     margin-right: 8px;
 }
@@ -55,9 +110,6 @@ h1, h2 { text-align: center; font-weight: 600;}
   display: none;
   float:right;
 }
-
-.action-buttons .btn:hover { filter: brightness(0.95); }
-.action-buttons .btn:active { transform: scale(0.97); }
 
 .file-name  { margin-left: 12px; color: #555; font-size: 14px; }
 .status     { margin-top: 14px; min-height: 1.2em; font-size: 14px; font-weight: bold; }
@@ -93,6 +145,14 @@ td {
 
 /* ===== cursor pointer ===== */
  /* Custom Mouse Cursor */
+
+        * {
+          cursor: none;
+        }
+
+        hide.cursor {
+          cursor: none;
+        }
         .c-cursor {
             pointer-events: none;
         }
@@ -100,28 +160,33 @@ td {
         .c-cursor__pointer {
             height: 9px;
             left: -7px;
-            opacity: 70%;
             position: fixed;
             top: -7px;
             width: 9px;
             z-index: 9;
+            transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
         }
 
         .c-cursor__pointer::before {
-            background-color: #051001;
             border-radius: 20px;
+            background-color: white;
             content: '';
             height: 100%;
             left: 0;
             position: absolute;
             top: 0;
-            transition: all 0.6s cubic-bezier(0.165, 0.840, 0.440, 1.000);
             width: 100%;
         }
 
         .c-cursor__pointer::before {
-            opacity: 0.5;
+            opacity: 0.95;
             transform: scale(3.5);
+        }
+
+        html.is-hover .c-cursor__pointer {
+          height: 12px;
+          width: 12px;
+          transform: translate(-50%, -50%) scale(4);
         }
 
 /* ===== Frutiger aero testing ===== */
@@ -152,9 +217,9 @@ html {
 	--stripes: repeating-linear-gradient(to bottom, #eee 0px, #eee 2px, #fff 2px, #fff 4px);
 }
 
-.toggle-btn, .browse-btn, .choose-file, .custom-submit, #convertBtn, #convertMediaBtn, button.CRUD_BTN {
+.toggle-btn, .browse-btn, .choose-file, .custom-submit, #convertBtn, #convertMediaBtn, button.CRUD_BTN, #conversion-success-popup, #conversion-failure-popup, #media-success-popup, #media-failure-popup {
 
-    --hue: 245;
+  --hue: 245;
 	--button-background: oklch(75% 0.1 var(--hue) / 0.8);
 	--bg-dark: oklch(45% 0.1 var(--hue) / 0.75);
 	--button-foreground: oklch(15% 0.05 var(--hue));
@@ -164,7 +229,7 @@ html {
     background: linear-gradient(to bottom, #fffa 0%, #fff0 50%, #fff0 100%),
 		linear-gradient(to bottom, #e6e6e6 50%, #fff);
 	
-    border-block: 1px solid #c6c6c6;
+  border-block: 1px solid #c6c6c6;
 	border-left: 1px solid #dfdfdf;
 	border-right: 0;
 	box-shadow: 0 1px 2px #0005;
@@ -175,7 +240,6 @@ html {
     border-radius: 10px;
     
     font-weight: 600;
-    cursor: pointer;
     transition: background 0.25s, transform 0.1s;
 
 	&.selected {
@@ -201,8 +265,10 @@ html {
 /* Custom distinctions */
 
 .toggle-btn {
-    padding: 10px 20px;
+    height: 40px;
+    width: 155px;
     font-size: 14px;
+    transition: scaleY 0.2s ease, scaleX 0.2s ease, background-color 0.2s ease;
 }
 
 .browse-btn, .choose-file {
@@ -215,6 +281,14 @@ button.CRUD_BTN  {
     height: 30px;
     font-size: 13px;
 }
+
+#convertBtn, #convertMediaBtn {
+  display: flex;
+  align-items:center;
+  justify-content: center;
+  gap: 8px;
+}
+
 
 input[type="text"] {
     width: 11%;
@@ -238,23 +312,31 @@ input[type="text"]:focus{
 
 /* my custom hover options */
 
-.toggle-btn:hover:not(:disabled)  { filter: brightness(0.95); }
-.choose-file:hover:not(:disabled)  { filter: brightness(0.95); }
-.custom-submit:hover:not(:disabled)  { filter: brightness(0.95); }
-.browse-btn:hover:not(:disabled)  { filter: brightness(0.95); }
-button.CRUD_BTN:hover:not(:disabled)  { filter: brightness(0.95); }
+.toggle-btn:hover:not(:disabled)  { filter: brightness(0.95); transform: scaleY(1.05) scaleX(1.05); }
+
+.choose-file:hover:not(:disabled)  { filter: brightness(0.95); transform: scaleY(1.05) scaleX(1.05); }
+
+.custom-submit:hover:not(:disabled)  { filter: brightness(0.95); transform: scaleY(1.05) scaleX(1.05); }
+.browse-btn:hover:not(:disabled)  { filter: brightness(0.95); transform: scaleY(1.05) scaleX(1.05); }
+button.CRUD_BTN:hover:not(:disabled)  { filter: brightness(0.95); transform: scaleY(1.05) scaleX(1.05); }
+#convertBtn:hover:not(:disabled)  { filter: brightness(0.95); transform: scaleY(1.05) scaleX(1.05); }
+#convertMediaBtn:hover:not(:disabled)  { filter: brightness(0.95); transform: scaleY(1.05) scaleX(1.05); }
 
 .toggle-btn:active:not(:disabled) { transform: scale(0.97); }
 .choose-file:active:not(:disabled) { transform: scale(0.97); }
 .custom-submit:active:not(:disabled) { transform: scale(0.97); }
 .browse-btn:active:not(:disabled) { transform: scale(0.97); }
 button.CRUD_BTN:active:not(:disabled) { transform: scale(0.97); }
+#convertBtn:active:not(:disabled)  { transform: scale(0.97); }
+#convertMediaBtn:active:not(:disabled)  { transform: scale(0.97); }
 
 .toggle-btn:disabled              { opacity: 0.6; cursor: wait; }
 .choose-file:disabled              { opacity: 0.6; cursor: wait; }
 .custom-submit:disabled              { opacity: 0.6; cursor: wait; }
 .browse-btn:disabled              { opacity: 0.6; cursor: wait; }
 button.CRUD_BTN:disabled              { opacity: 0.6; cursor: wait; }
+#convertBtn:disabled              { opacity: 0.6; cursor: wait; }
+#convertMediaBtn:disabled              { opacity: 0.6; cursor: wait; }
 
 .pane {
 	line-height: 1.25;
@@ -269,4 +351,77 @@ button.CRUD_BTN:disabled              { opacity: 0.6; cursor: wait; }
 }
 .pane:first-child {
 	display: block;
+}
+
+/* Source: https://codepen.io/xDAVIDBECKER24x/pen/wvYVvYO */
+/* Animations css */
+
+.no-pad-div {
+    padding: -20px;
+    margin: 0;
+}
+
+#conversion-success-popup, #conversion-failure-popup,  #media-success-popup, #media-failure-popup {
+  position: relative;
+  display: flex;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 20px;
+  right: -110%;
+  width: fit-content;
+}
+
+ #media-success-popup, #media-failure-popup {
+  bottom: -550px;
+}
+
+#conversion-success-popup, #conversion-failure-popup {
+  bottom: -450px;
+}
+
+.animate-popup {
+  animation: 5s slide;
+}
+
+@keyframes slide {
+  0% {
+    right: -110%;
+  }
+  10% {
+    right: -1050px;
+  }
+  90% {
+    right: -1050px;
+  }
+  100% {
+    right: -110%;
+  }
+}
+
+/* Epic Conversion Animations */
+/* Source: https://codepen.io/alipalvane/pen/ExRjJWo */
+
+.btn-ring-convert, .btn-ring-media {
+  display: none;
+}
+
+.btn-ring-convert:after, .btn-ring-media:after {
+  content: "";
+  display: block;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  border-color: #fff transparent #fff transparent;
+  animation: ring 1.2s linear infinite;
+  margin-left: 10px;
+}
+
+@keyframes ring {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }

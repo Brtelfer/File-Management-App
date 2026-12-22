@@ -14,17 +14,39 @@
 </head>
 
 <body id="page">
+
 <div class="c-cursor">
     <div class="c-cursor__pointer"></div>
 </div>
   <div class="app-container">
-    
+
+<div class="no-pad-div" id="conversion-success-popup">
+  <span>The conversion was a success!</span>
+</div>
+
+<div class="no-pad-div" id="conversion-failure-popup">
+  <span>The conversion failed!</span>
+</div>
+
+<div class="no-pad-div" id="media-success-popup">
+  <span>The extraction was a success!</span>
+</div>
+
+<div class="no-pad-div" id="media-failure-popup">
+  <span>The extraction failed!</span>
+</div>
+
+<header>
+  <h1>File Management Tool</h1>
+  <nav>
+    <ul>
+      <li><a href="https://github.com/Brtelfer/File-Management-App#1-project-overview">About</a></li>
+    </ul>
+  </nav>
+</header>
+
 <!-- ================= CONVERSION TYPE ================= -->
         <div class="interface-selector">
-          
-          <header class="app-header">
-            <h1 style="margin-top:10px;">File Management Tool</h1>
-          </header>
 
           <h3><i class="fas fa-arrows-rotate"></i> Conversion Type</h3>
           <div class="conversion-grid" id="conversionGrid">
@@ -81,7 +103,7 @@
           <h3><i class="fas fa-upload"></i> Input File</h3>
           
           <label for="fileInput" class="choose-file">Choose a file</label>
-          <input type="file" name="fileInput" id="fileInput" accept=".mp3,.mp4,.pdf" class="file-input"/>
+          <input type="file" name="fileInput" id="fileInput" accept=".mp3,.mp4,.pdf,.heic,.webp,.avif,.m4a,.flac,.mov,.mkv,.webm" class="file-input"/>
 
           <div class="file-controls" style="margin-top:20px;">
             <input type="text" id="notes" placeholder="Write any Notes Here" autocomplete="off"/>
@@ -90,11 +112,10 @@
             </button>
           </div>
 
-          <div class="action-buttons">
             <button type="button" class="btn btn-primary" style="margin-top:10px;" id="convertBtn">
               <i class="fas fa-play"></i> Convert
+               <span class="btn-ring-convert"></span>
             </button>
-          </div>
         </div>
 
 <!-- ================= Media Upload ================= -->
@@ -144,11 +165,12 @@
           <label for="notes_media">Notes</label>
           <input type="text" id="notes_media" placeholder="Write any Notes Here" autocomplete="off" style="margin-top: 10px;"/>
 
-            <div class="action-buttons">
-            <button type="button" class="btn btn-primary" style="margin-top:10px;" id="convertMediaBtn">
-              <i class="fa-solid fa-file-arrow-down"></i> Download
-            </button>
-          </div>
+          <div class="action-buttons"> </div>
+          <button type="button" class="btn btn-primary" style="margin-top:10px;" id="convertMediaBtn">
+            <i class="fa-solid fa-file-arrow-down"></i> Download
+            <span class="btn-ring-media"></span>
+          </button>
+
         </div>
       </section>
     </div>

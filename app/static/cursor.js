@@ -14,7 +14,7 @@
 
                 if (e.target.classList.contains('c-magnetic')) return;
 
-                gsap.to(cursor, 0.5, {
+                gsap.to(cursor, .3, {
                     x: mousePosX,
                     y: mousePosY,
                     ease: "power4.out",
