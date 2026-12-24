@@ -131,12 +131,6 @@ But if I expand the app in the future to include other file types or media extra
 
 - To either perform a conversion _OR_ a download via a media link:
 
-![alt text](screenshots/uploading.png)
-
-![alt text](image.png)
-
-### Once conversion is successful, the user will get the above message^
-
 - And the associated metadata will be stored to the SQL database and rendered in the HTML table below. 
 The actual file result will be stored at `app/outputs` within the app.
 
