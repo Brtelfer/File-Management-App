@@ -14,6 +14,7 @@ So the purpose of this project is twofold: to make media downloads and file conv
 1. File downloading from media links
 2. File conversions from local device
 3. Within-app file (and file metadata) management
+4. Music name identification
 
 ## #2: Technology Stack
 
