@@ -97,41 +97,42 @@ document.getElementById('resetBtn')?.addEventListener("click", () => {
 });
 
 // 5. Delete Button
-document.getElementById("mediaTable").addEventListener("click", (e) => {
-  const btn = e.target.closest("#deleteBtn");
-  if (!btn) return;
+document.addEventListener("click", (e) => {
+  const target = e.target;
 
-  const id = btn.dataset.id;
-  // if (!confirm("Delete this row?")) return;
+    if (target.closest("#deleteBtn")) {
+        const btn = target.closest("#deleteBtn");
+        const id = btn.dataset.id;
 
-  fetch(`/delete/${id}`, { method: "DELETE" }).then(() => {
-    document.getElementById(`row-${id}`).remove();
-  });
-});
+        fetch(`/delete/${id}`, { method: "DELETE" }).then(() => {
+        document.getElementById(`row-${id}`)?.remove();
+        });
+        return;
+    }
+    });
 
-// updating notes
-document.getElementById("mediaTable").addEventListener("click", (e) => {
-  const btn = e.target.closest("#editNotesBtn");
-  if (!btn) return;
+// Music detection button
+document.querySelectorAll('.musicDetectorBtn').forEach(button => {
+    const btnRingConvert = button.querySelectorAll('.btn-ring-convert');
+    const id = button.dataset.id;
 
-  const id = btn.dataset.id;
-  const notes_input = prompt("Enter new notes:");
+    function detect() {
+        button.disabled = true;
+        btnRingConvert.forEach(el => el.style.display = 'block');
+    }
+    
+    function send() {
+        fetch(`/detect_song/${id}`, { method: "POST" })
+            .then(res => res.json())
+            .then(data => {
+                document.querySelector("#songDisplay").textContent = `Song: ${data.song}`;
+                btnRingConvert.forEach(el => el.style.display = 'none');
+                button.disabled = false;
+            });
+    }
 
-  fetch(`/update_notes/${id}`, {method: "PUT", headers:{'Content-Type': 'application/json'}, body: JSON.stringify({ notes: notes_input }) }).then(() => {
-    document.getElementById(`notes_row-${id}`).textContent = notes_input;
-  });
-});
-
-// updating link
-document.getElementById("mediaTable").addEventListener("click", (e) => {
-  const btn = e.target.closest("#editLinkBtn");
-  if (!btn) return;
-
-  const id = btn.dataset.id;
-  const link_input = prompt("Enter new link:");
-
-  fetch(`/update_link/${id}`, {method: "PUT", headers:{'Content-Type': 'application/json'}, body: JSON.stringify({ link: link_input }) }).then(() => {
-    document.getElementById(`link_row-${id}`).textContent = link_input;
-
-  });
+    button.addEventListener('click', () => {
+        detect();
+        send();
+    });
 });

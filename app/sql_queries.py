@@ -47,3 +47,10 @@ UPDATE_MEDIA_NOTES = """
 UPDATE_MEDIA_LINK = """
         UPDATE media SET media_link = %s WHERE media_id = %s
         """
+
+GET_OUTPUT_BY_MEDIA_ID = """
+        SELECT CONCAT(c.output_path, '/', m.file_name) AS Full_Path
+        FROM media m
+        INNER JOIN conversion c ON m.media_id = c.media_id
+        WHERE m.media_id = %s;
+        """

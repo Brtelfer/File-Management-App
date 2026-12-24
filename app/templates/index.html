@@ -9,7 +9,10 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+
   <script defer src="{{ url_for('static', filename='cursor.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='toggle.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='convert.js') }}"></script>
 
 </head>
 
@@ -36,14 +39,17 @@
   <span>The extraction failed!</span>
 </div>
 
+
 <header>
   <h1>File Management Tool</h1>
   <nav>
     <ul>
       <li><a href="https://github.com/Brtelfer/File-Management-App#1-project-overview">About</a></li>
+      <li id="songDisplay" style="color:black">{{ song or '' }}</li>
     </ul>
   </nav>
 </header>
+
 
 <!-- ================= CONVERSION TYPE ================= -->
         <div class="interface-selector">
@@ -106,13 +112,17 @@
           <input type="file" name="fileInput" id="fileInput" accept=".mp3,.mp4,.pdf,.heic,.webp,.avif,.m4a,.flac,.mov,.mkv,.webm" class="file-input"/>
 
           <div class="file-controls" style="margin-top:20px;">
+            
             <input type="text" id="notes" placeholder="Write any Notes Here" autocomplete="off"/>
+            
             <button type="button" id="resetBtn" class="browse-btn">
               <i class="fas fa-rotate"></i> Reset
             </button>
+
+
           </div>
 
-            <button type="button" class="btn btn-primary" style="margin-top:10px;" id="convertBtn">
+            <button type="button" class="btn btn-primary" style="margin-top:10px; display:flex; flex-direction: row; gap: 10px; justify-content: center; align-items: center;" id="convertBtn">
               <i class="fas fa-play"></i> Convert
                <span class="btn-ring-convert"></span>
             </button>
@@ -166,7 +176,7 @@
           <input type="text" id="notes_media" placeholder="Write any Notes Here" autocomplete="off" style="margin-top: 10px;"/>
 
           <div class="action-buttons"> </div>
-          <button type="button" class="btn btn-primary" style="margin-top:10px;" id="convertMediaBtn">
+          <button type="button" class="btn btn-primary" style="margin-top:10px; display:flex; flex-direction: row; gap: 10px; justify-content: center; align-items: center;" id="convertMediaBtn">
             <i class="fa-solid fa-file-arrow-down"></i> Download
             <span class="btn-ring-media"></span>
           </button>
@@ -201,27 +211,36 @@
         <td> <a href="{{ url_for('static', filename=row[4].split('static/')[-1] ~ '/' ~ row[1]) }}">{{ row[4] }}</a></td>
         <td>{{ row[5] }}</td>
         <td id="notes_row-{{ row[0] }}">{{ row[6] }}</td>
-        <td>
-          <button type="button" class="CRUD_BTN" id="deleteBtn" style="margin-top:10px;"
-                  data-id="{{ row[0] }}" data-name="{{ row[1] }}">
+        
+        <td style="display: flex; flex-direction: column; border-radius: 10px;">
+
+          <button type="button" id="deleteBtn" data-id="{{ row[0] }}" data-name="{{ row[1] }}">
             <i class="fas fa-trash"></i> Delete
           </button>
-          <button type="button" class="CRUD_BTN" id="editNotesBtn" style="margin-top:10px;"
-                  data-id="{{ row[0] }}" data-name="{{ row[1] }}">
-            <i class="fas fa-edit"></i> Notes
+          
+          <form class='form' style="width: 90%; margin-left:auto; margin-right:auto;">
+              <div class='slider' style="margin-top: 12px;" data-id="{{ row[0] }}" data-name="{{ row[1] }}">
+                <input type='button' id='editNotesBtn' class='toggle' value='Notes'>
+                <input type='text' class='input' placeholder='Place your notes here'>
+              </div>
+          </form>
+
+          <form class='form' style="width: 90%; margin-left:auto; margin-right:auto;">
+              <div class='slider' style="margin-top: 10px;" data-id="{{ row[0] }}" data-name="{{ row[1] }}">
+                <input type='button' id='editLinkBtn' class='toggle' value='Link'>
+                <input type='text' class='input' placeholder='Place your link here'>
+              </div>
+          </form>
+
+          <button type="button" class="musicDetectorBtn" data-id="{{ row[0] }}" data-name="{{ row[1] }}" style="display:flex; flex-direction: row; gap: 10px; justify-content: center; align-items: center;">
+            <i class="fas fa-music"></i> Detect Song
+            <span class="btn-ring-convert"></span>
           </button>
-          <button type="button" class="CRUD_BTN" id="editLinkBtn" style="margin-top:10px;"
-                  data-id="{{ row[0] }}" data-name="{{ row[1] }}">
-            <i class="fas fa-link"></i> Link
-          </button>
+
         </td>
     </tr>
     {% endfor %}
 </table>
-
-<!-- flash message log-->
-  <script defer src="{{ url_for('static', filename='toggle.js') }}"></script>
-  <script defer src="{{ url_for('static', filename='convert.js') }}"></script>
 
 </body>
 </html>

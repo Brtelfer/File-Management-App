@@ -86,3 +86,60 @@ tabs.forEach((tab, i) => {
 		tab.classList.add("selected");
 	})
 })
+
+// Source: https://codepen.io/bblanchon/pen/zBGROZ
+// Epic java loop for classes (I hope it works T_t)
+
+document.querySelectorAll('form.form').forEach(form => {
+  const slider = form.querySelector('.slider');
+  const toggle = form.querySelector('.toggle');
+  const input  = form.querySelector('.input');
+  const ok     = form.querySelector('.ok');
+  
+function expand() {
+  slider.className = 'expanded';
+}
+
+function collapse() {
+  slider.className = 'collapsed';
+  input.blur();
+}
+ 
+input.onblur = function() {
+  setTimeout(collapse, 100);
+}
+  
+toggle.onclick = expand;
+
+// Update notes or link on blur dynamically
+
+input.addEventListener("blur", async (e) => {
+  const text_input = input.value;
+  const id = slider.dataset.id;
+  if (!text_input) return;
+
+  if (toggle.id === "editNotesBtn") {
+    fetch(`/update_notes/${id}`, {method: "PUT", headers:{'Content-Type': 'application/json'}, body: JSON.stringify({ notes: text_input }) }).then(() => {
+      document.getElementById(`notes_row-${id}`).textContent = text_input;
+    });
+
+  } else if (toggle.id === "editLinkBtn") {
+    fetch(`/update_link/${id}`, {method: "PUT", headers:{'Content-Type': 'application/json'}, body: JSON.stringify({ link: text_input }) }).then(() => {
+      document.getElementById(`link_row-${id}`).textContent = text_input;
+    });
+
+  }
+});
+
+// Copy song text on click
+function copyText(e) {
+  navigator.clipboard.writeText(e.textContent).then(() => {
+    e.innerText = "Copied!";
+    setTimeout(() => e.innerText = "", 1000);
+  });
+}
+
+document.getElementById("songDisplay").onclick = function() { copyText(this) };
+
+});
+

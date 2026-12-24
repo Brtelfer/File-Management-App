@@ -11,6 +11,8 @@ import pillow_heif
 from PIL import Image
 import webp
 from pathlib import Path
+import asyncio
+from shazamio import Shazam
 
 # ---- Conversions ----
 def mp3_to_txt(mp3_file_path: str) -> str:
@@ -142,3 +144,18 @@ def media_to_mp4(youtube_url: str, output_dir: str) -> str:
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(youtube_url, download=True)
         return ydl.prepare_filename(info)
+
+# Song detection:
+# Source: http://github.com/shazamio/ShazamIO
+
+async def identify_song(path: str) -> str:
+
+    shazam = Shazam()
+    out = await shazam.recognize(path)
+    track = out.get("track")
+    if track:
+        print(f"Success!!")
+    else:
+        print("No match found.")
+
+    return f"{track.get('title')} — {track.get('subtitle')}"

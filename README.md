@@ -91,7 +91,7 @@ This will download `uv lock` and run `uv sync` to install all Python dependencie
 4. After this, close and reopen your terminal to refresh. Then run `uv --version` to verify that the uv installation was successful
 5. Ensure that **MySQL Workbench** is running:
 Connect to a **localhost** instance. Have your hostname and password ready - the app will prompt you for them.
-6. Start the app by running `uv run python -m app` on your terminal after navigating to app via `cd
+6. Start the app by running `uv run python -m app` on your terminal after navigating to app via `cd`
 7. Users will then be prompted to provide their SQL Connector password, hostname and username via the terminal.
 7. Now, simply run the app by pasting the following into your browser of choice: `http://localhost:5001`
 
@@ -128,44 +128,33 @@ But if I expand the app in the future to include other file types or media extra
 
 ### To **Create**, users must rely on the following steps
 
-- To either perform a conversion _OR_ a download via youtube to twitter media link:
+- To either perform a conversion _OR_ a download via a media link:
 
-![alt text](screenshots/Uploading.png)  
+![alt text](screenshots/uploading.png)
 
-![alt text](screenshots/Conversion_Successful.png)
-## Once conversion is successful, the user will get the above message^ 
+![alt text](image.png)
+
+### Once conversion is successful, the user will get the above message^
+
 - And the associated metadata will be stored to the SQL database and rendered in the HTML table below. 
 The actual file result will be stored at `app/outputs` within the app.
 
 ![alt text](screenshots/Table_Display.png)  
   
-## **Delete**  is performed by going to the actions column of the HTML table. 
+## **Delete** is performed by going to the actions column of the HTML table. 
 
 - There is a button here which corresponds to deletions:
 
 ![alt text](screenshots/Delete_Action.png)
-## Once clicking on this button for a corresponding row:
 
-The user will be prompted with verification as to whether they want to delete the row or not:
-  
-![alt text](screenshots/Delete.png)
-### **Update** is performed in two different ways: 
+## Data Updating is performed in two different ways
 
-Either the notes column for a given entity, or the link column can be altered to update the source of downloaded media:
-
-![alt text](screenshots/Notes_Action.png)
-  
-![alt text](screenshots/Link_Action.png)
-
-### Followed by a corresponding prompt to update either the link or notes. 
-
-When this is performed, it of course also updates it in the database
-
-![alt text](screenshots/Enter_Link.png)  
+Either the notes column for a given entity, or the link column can be altered to update the source of downloaded media.Followed by a corresponding prompt to update either the link or notes. When this is performed, it of course also updates it in the database.
 
 ## Reading happens via the HTML table display
-- Filtering by media name (`file_name` from the `media` table in SQL) is also possible:  
-  
+
+Filtering by media name (`file_name` from the `media` table in SQL) is also possible:  
+
 ![alt text](screenshots/Filter_Action.png)
 
 ## #10: JOIN Report

@@ -1,7 +1,9 @@
 import os
 from datetime import datetime
+from os import path
 from flask import Flask, render_template, request, redirect, url_for, session, jsonify, flash, g
 from werkzeug.utils import secure_filename
+import asyncio
 
 from app.db_access import (
     UPLOAD_DIR,
@@ -23,7 +25,8 @@ from app.conversions import (
     webp_to_png,
     avif_to_png,
     m4a_to_mp3,
-    flac_to_mp3
+    flac_to_mp3,
+    identify_song
 )
 import app.sql_queries as Q
 
@@ -223,3 +226,19 @@ def convert():
     except Exception as e:
         print(f"Conversion Error: {e}")
         return jsonify(error=str(e)), 500
+
+# Music detection route
+@app.route("/detect_song/<id>", methods=["POST"])
+def detect_song(id):
+    # get output by id
+
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute(Q.GET_OUTPUT_BY_MEDIA_ID, (id,))
+    output = cursor.fetchone()
+
+    file_path = output[0]
+
+    song_result = asyncio.run(identify_song(output[0]))
+    return jsonify(song=song_result)
+

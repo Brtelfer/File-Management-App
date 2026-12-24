@@ -20,5 +20,8 @@ dependencies = [
     "moviepy<2.0",
     "pillow>=13.0.0",
     "pillow-heif>=1.9.0",
-    "webp>=0.4.0"
+    "webp>=0.4.0",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "shazamio>=0.9.0"
 ]
